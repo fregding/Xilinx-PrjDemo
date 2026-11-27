@@ -1,4 +1,4 @@
-# Vivado Éú³ÉÄ¿Â¼£¨¿ÉÓÉ .xpr/.xci ÖØĞÂÉú³É£©
+# Vivado ç”Ÿæˆç›®å½•ï¼ˆå¯ç”± .xpr/.xci é‡æ–°ç”Ÿæˆï¼‰
 *.cache/
 *.runs/
 *.sim/
@@ -9,7 +9,7 @@
 *.Xil/
 xsim.dir/
 
-# Vivado ÔËĞĞÈÕÖ¾ÓëÁÙÊ±ÎÄ¼ş
+# Vivado è¿è¡Œæ—¥å¿—ä¸ä¸´æ—¶æ–‡ä»¶
 *.jou
 *.log
 *.pb
@@ -18,6 +18,47 @@ xsim.dir/
 *.str
 .hdi.isWriteableTest*.tmp
 
-# ÏµÍ³/±à¼­Æ÷
+# Vivado IP/BD è¾“å‡ºäº§ç‰©ï¼ˆå¯ç”± .xci é‡æ–°ç”Ÿæˆï¼‰
+*_sim_netlist.*
+*_stub.*
+**/*.srcs/**/ip/**/synth/
+**/*.srcs/**/ip/**/sim/
+**/*.srcs/**/ip/**/hdl/
+**/*.srcs/**/ip/**/rtl/
+**/*.srcs/**/ip/**/hd_visual/
+**/*.srcs/**/ip/**/doc/
+**/*.srcs/**/ip/**/*.xml
+**/*.srcs/**/ipstatic/
+**/*.srcs/**/utils_1/
+*_bmstub.v
+*_ooc.xdc
+*_board.xdc
+*_clocks.xdc
+*.bmj
+*.hwdef
+*.dcp
+*.wcfg
+*.mcs
+*.bit
+*.ltx
+*.sdb
+*.obj
+*.vdb
+*.vds
+*.rpx
+*.protoinst
+*.veo
+*.vho
+*.vdi
+*.dbg
+*.xdbg
+*.wdf
+*.wpc
+*.rpt
+*.backup.jou
+*.backup.log
+*.xpr.bak
+
+# ç³»ç»Ÿ/ç¼–è¾‘å™¨
 .DS_Store
 Thumbs.db

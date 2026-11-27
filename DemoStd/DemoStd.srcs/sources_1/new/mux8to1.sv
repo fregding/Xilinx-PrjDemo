@@ -1,12 +1,12 @@
 `timescale 1ns / 1ps
 
-// 8é€‰1ç»„åˆå¤šè·¯é€‰æ‹©å™¨ï¼šæ ¹æ® sel ä» data_in ä¸­é€‰å‡ºä¸€ä½
+// 8Ñ¡1×éºÏ¶àÂ·Ñ¡ÔñÆ÷£º¸ù¾İ sel ´Ó data_in ÖĞÑ¡³öÒ»Î»
 module mux8to1 (
-    input  logic [7:0] data_in,  // 8è·¯1ä½è¾“å…¥
-    input  logic [2:0] sel,      // 3ä½é€‰æ‹©ä¿¡å·ï¼Œå¯è¡¨ç¤º0åˆ°7
-    output logic       data_out  // é€‰ä¸­çš„è¾“å‡º
+    input  logic [7:0] data_in,  // 8Â·1Î»ÊäÈë
+    input  logic [2:0] sel,      // 3Î»Ñ¡ÔñĞÅºÅ£¬¿É±íÊ¾0µ½7
+    output logic       data_out  // Ñ¡ÖĞµÄÊä³ö
 );
-    // ç»„åˆé€»è¾‘ï¼šsel çš„æ•°å€¼å¯¹åº” data_in çš„ä½ä¸‹æ ‡
+    // ×éºÏÂß¼­£ºsel µÄÊıÖµ¶ÔÓ¦ data_in µÄÎ»ÏÂ±ê
     always_comb begin
         data_out = data_in[sel];
     end

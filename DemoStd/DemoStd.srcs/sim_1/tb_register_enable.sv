@@ -16,15 +16,15 @@ module tb_register_enable;
         rst = 1; en = 0; data_in = 8'h00;
         repeat (2) @(posedge clk);
         #1;
-        if (data_out !== 8'h00) $fatal("¼Ä´æÆ÷¸´Î»Ê§°Ü");
+        if (data_out !== 8'h00) $fatal(1, "¼Ä´æÆ÷¸´Î»Ê§°Ü");
 
         rst = 0; en = 1; data_in = 8'hA5;
         @(posedge clk); #1;
-        if (data_out !== 8'hA5) $fatal("¼Ä´æÆ÷Ğ´ÈëÊ§°Ü");
+        if (data_out !== 8'hA5) $fatal(1, "¼Ä´æÆ÷Ğ´ÈëÊ§°Ü");
 
         en = 0; data_in = 8'h5A;
         @(posedge clk); #1;
-        if (data_out !== 8'hA5) $fatal("¼Ä´æÆ÷±£³ÖÊ§°Ü");
+        if (data_out !== 8'hA5) $fatal(1, "¼Ä´æÆ÷±£³ÖÊ§°Ü");
 
         $display("Í¨¹ı£º¼Ä´æÆ÷¸´Î»¡¢Ğ´ÈëºÍ±£³Ö¾ùÕıÈ·¡£");
         $finish;

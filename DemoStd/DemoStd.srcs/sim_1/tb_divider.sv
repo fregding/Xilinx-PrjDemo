@@ -18,16 +18,16 @@ module tb_divider;
         rst = 1;
         repeat (2) @(posedge clk);
         #1;
-        if (clk_div !== 1'b0) $fatal("分频器复位失败");
+        if (clk_div !== 1'b0) $fatal(1, "分频器复位失败");
 
         rst = 0;
         repeat (2) @(posedge clk);
         #1;
-        if (clk_div !== 1'b1) $fatal("分频器第一次翻转失败");
+        if (clk_div !== 1'b1) $fatal(1, "分频器第一次翻转失败");
 
         repeat (2) @(posedge clk);
         #1;
-        if (clk_div !== 1'b0) $fatal("分频器第二次翻转失败");
+        if (clk_div !== 1'b0) $fatal(1, "分频器第二次翻转失败");
 
         $display("通过：分频器复位和输出翻转均正确。");
         $finish;

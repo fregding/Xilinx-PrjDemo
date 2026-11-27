@@ -1,6 +1,6 @@
 # DemoStd FPGA 学习工程 README
 
-> 文件编码：GB2312  
+> 文件编码：UTF-8（无 BOM）  
 > 工程类型：Xilinx Vivado + SystemVerilog 学习验证工程  
 > 说明：本工程用于整理基础 RTL、存储与时钟管理、低速外设、AXI4/native DDR3 读写等实验，配套《FPGA开发纪要》使用。
 
