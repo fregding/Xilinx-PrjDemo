@@ -1,0 +1,28 @@
+# Vivado-generated project state and programming outputs
+/.Xil/
+/PCIe.cache/
+/PCIe.hw/
+/PCIe.runs/
+/PCIe.sim/
+/PCIe.ip_user_files/
+/PCIe.mcs
+/vivado*.jou
+/vivado*.log
+/vivado*.str
+
+# Stale or generated Block Design products
+/PCIe.srcs/sources_1/bd/PCI_e/
+/PCIe.srcs/sources_1/bd/PCIe/hw_handoff/
+/PCIe.srcs/sources_1/bd/PCIe/sim/
+/PCIe.srcs/sources_1/bd/PCIe/synth/
+/PCIe.srcs/sources_1/bd/PCIe/ui/
+/PCIe.srcs/sources_1/bd/PCIe/ipshared/
+/PCIe.srcs/sources_1/bd/PCIe/PCIe.bda
+/PCIe.srcs/sources_1/bd/PCIe/PCIe.bmj
+/PCIe.srcs/sources_1/bd/PCIe/PCIe.bxml
+/PCIe.srcs/sources_1/bd/PCIe/PCIe_bmstub.v
+/PCIe.srcs/sources_1/bd/PCIe/ip/**
+!/PCIe.srcs/sources_1/bd/PCIe/ip/**/
+!/PCIe.srcs/sources_1/bd/PCIe/ip/**/*.xci
+!/PCIe.srcs/sources_1/bd/PCIe/ip/**/mig_a.prj
+!/PCIe.srcs/sources_1/bd/PCIe/ip/**/mig_b.prj
