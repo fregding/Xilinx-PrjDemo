@@ -1,0 +1,44 @@
+# 换行符策略：仓库内统一 LF，检出时按平台处理
+* text=auto
+
+# 源码、约束与脚本固定 LF，避免跨平台差异
+*.v        text eol=lf
+*.sv       text eol=lf
+*.svh      text eol=lf
+*.vh       text eol=lf
+*.vhd      text eol=lf
+*.vhdl     text eol=lf
+*.xdc      text eol=lf
+*.xci      text eol=lf
+*.bd       text eol=lf
+*.xpr      text eol=lf
+*.tcl      text eol=lf
+*.do       text eol=lf
+*.sh       text eol=lf
+*.md       text eol=lf
+*.txt      text eol=lf
+*.prj      text eol=lf
+*.gitignore    text eol=lf
+*.gitattributes text eol=lf
+
+# Windows 批处理与 PowerShell 保留 CRLF
+*.bat      text eol=crlf
+*.cmd      text eol=crlf
+*.ps1      text eol=crlf
+
+# Vivado 二进制产物，不做换行转换
+*.dcp      binary
+*.bit      binary
+*.mcs      binary
+*.elf      binary
+*.wdb      binary
+*.pb       binary
+*.vdb      binary
+*.sdb      binary
+*.rpx      binary
+*.png      binary
+*.jpg      binary
+*.jpeg     binary
+*.gif      binary
+*.zip      binary
+*.pdf      binary
