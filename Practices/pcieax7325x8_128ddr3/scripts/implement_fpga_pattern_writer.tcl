@@ -3,10 +3,26 @@ set project_dir [file dirname $project_file]
 
 open_project $project_file
 
+set writer_run [get_runs PCIe_pattern_writer_0_0_synth_1]
+reset_run $writer_run
+launch_runs $writer_run -jobs 8
+wait_on_run $writer_run
+
+set writer_status [get_property STATUS $writer_run]
+puts "PCIe_pattern_writer_0_0_synth_1 status: $writer_status"
+if {![string match "*Complete!*" $writer_status]} {
+    error "Pattern writer synthesis did not complete successfully: $writer_status"
+}
+
 set synth_run [get_runs synth_2]
+reset_run $synth_run
+launch_runs $synth_run -jobs 8
+wait_on_run $synth_run
+
 set synth_status [get_property STATUS $synth_run]
+puts "synth_2 status: $synth_status"
 if {![string match "*Complete!*" $synth_status]} {
-    error "synth_2 is not complete: $synth_status"
+    error "Synthesis did not complete successfully: $synth_status"
 }
 
 set impl_run [get_runs impl_3]

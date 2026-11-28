@@ -2,7 +2,8 @@
 
 module axi_ddr_pattern_writer #(
     parameter [63:0] BASE_ADDR = 64'h0000_0000_8000_0000,
-    parameter integer CAPTURE_BYTES = 4 * 1024 * 1024
+    parameter integer CAPTURE_BYTES = 4 * 1024 * 1024,
+    parameter integer FRAME_COUNT = 4
 ) (
     (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 aclk CLK" *)
     (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME aclk, ASSOCIATED_BUSIF M_AXI, ASSOCIATED_RESET aresetn, FREQ_HZ 200000000" *)
@@ -108,6 +109,7 @@ module axi_ddr_pattern_writer #(
     localparam integer BEATS_PER_BURST = 256;
     localparam integer TOTAL_BEATS = CAPTURE_BYTES / BYTES_PER_BEAT;
     localparam integer TOTAL_BURSTS = TOTAL_BEATS / BEATS_PER_BURST;
+    localparam [2:0] LAST_FRAME = FRAME_COUNT - 1;
     localparam [2:0] ST_IDLE = 3'd0;
     localparam [2:0] ST_AW   = 3'd1;
     localparam [2:0] ST_W    = 3'd2;
@@ -116,15 +118,17 @@ module axi_ddr_pattern_writer #(
 
     reg [2:0] state;
     reg [9:0] burst_index;
+    reg [2:0] frame_index;
     reg [7:0] beat_in_burst;
     reg [17:0] word_index;
     reg done;
     reg error;
 
-    wire [15:0] sample0 = {word_index[12:0], 3'b000};
+    wire [15:0] sample0 = {word_index[12:0], 3'b000} + frame_index;
 
     assign m_axi_awid = 1'b0;
-    assign m_axi_awaddr = BASE_ADDR + {42'd0, burst_index, 12'd0};
+    assign m_axi_awaddr = BASE_ADDR + (frame_index * CAPTURE_BYTES) +
+                          {42'd0, burst_index, 12'd0};
     assign m_axi_awlen = 8'hFF;
     assign m_axi_awsize = 3'b100;
     assign m_axi_awburst = 2'b01;
@@ -172,6 +176,7 @@ module axi_ddr_pattern_writer #(
         if (!aresetn) begin
             state <= ST_IDLE;
             burst_index <= 10'd0;
+            frame_index <= 3'd0;
             beat_in_burst <= 8'd0;
             word_index <= 18'd0;
             done <= 1'b0;
@@ -181,6 +186,7 @@ module axi_ddr_pattern_writer #(
                 ST_IDLE: begin
                     if (start) begin
                         burst_index <= 10'd0;
+                        frame_index <= 3'd0;
                         beat_in_burst <= 8'd0;
                         word_index <= 18'd0;
                         done <= 1'b0;
@@ -206,8 +212,16 @@ module axi_ddr_pattern_writer #(
                         if (m_axi_bresp != 2'b00 || m_axi_bid != 1'b0)
                             error <= 1'b1;
                         if (burst_index == TOTAL_BURSTS - 1) begin
-                            done <= 1'b1;
-                            state <= ST_DONE;
+                            if (frame_index == LAST_FRAME) begin
+                                done <= 1'b1;
+                                state <= ST_DONE;
+                            end else begin
+                                frame_index <= frame_index + 1'b1;
+                                burst_index <= 10'd0;
+                                beat_in_burst <= 8'd0;
+                                word_index <= 18'd0;
+                                state <= ST_AW;
+                            end
                         end else begin
                             burst_index <= burst_index + 1'b1;
                             beat_in_burst <= 8'd0;

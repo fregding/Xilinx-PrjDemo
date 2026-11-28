@@ -381,7 +381,8 @@ def run_ddr_read(dev, args):
 
             if args.verify_counter:
                 samples = buf.view[:block_bytes].view(np.uint16)
-                expected = np.arange(samples.size, dtype=np.uint32).astype(np.uint16)
+                expected = (np.arange(samples.size, dtype=np.uint32) + seq).astype(
+                    np.uint16)
                 bad = np.flatnonzero(samples != expected)
                 if bad.size:
                     idx = int(bad[0])

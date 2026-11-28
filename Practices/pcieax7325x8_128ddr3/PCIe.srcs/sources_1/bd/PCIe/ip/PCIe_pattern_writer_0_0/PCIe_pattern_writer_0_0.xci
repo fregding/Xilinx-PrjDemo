@@ -10,11 +10,13 @@
       "component_parameters": {
         "BASE_ADDR": [ { "value": "0x0000000080000000", "resolve_type": "user", "format": "bitString", "usage": "all" } ],
         "CAPTURE_BYTES": [ { "value": "4194304", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "FRAME_COUNT": [ { "value": "4", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "Component_Name": [ { "value": "PCIe_pattern_writer_0_0", "resolve_type": "user", "usage": "all" } ]
       },
       "model_parameters": {
         "BASE_ADDR": [ { "value": "0x0000000080000000", "resolve_type": "generated", "format": "bitString", "usage": "all" } ],
-        "CAPTURE_BYTES": [ { "value": "4194304", "resolve_type": "generated", "format": "long", "usage": "all" } ]
+        "CAPTURE_BYTES": [ { "value": "4194304", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "FRAME_COUNT": [ { "value": "4", "resolve_type": "generated", "format": "long", "usage": "all" } ]
       },
       "project_parameters": {
         "ARCHITECTURE": [ { "value": "kintex7" } ],

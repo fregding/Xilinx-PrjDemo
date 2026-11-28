@@ -441,7 +441,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>79a3c13c</spirit:value>
+            <spirit:value>99ef9a4d</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -454,7 +454,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>79a3c13c</spirit:value>
+            <spirit:value>99ef9a4d</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1275,6 +1275,11 @@
         <spirit:displayName>Capture Bytes</spirit:displayName>
         <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.CAPTURE_BYTES">4194304</spirit:value>
       </spirit:modelParameter>
+      <spirit:modelParameter spirit:dataType="integer">
+        <spirit:name>FRAME_COUNT</spirit:name>
+        <spirit:displayName>Frame Count</spirit:displayName>
+        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.FRAME_COUNT">4</spirit:value>
+      </spirit:modelParameter>
     </spirit:modelParameters>
   </spirit:model>
   <spirit:choices>
@@ -1290,7 +1295,7 @@
       <spirit:file>
         <spirit:name>xgui/axi_ddr_pattern_writer_v1_0.tcl</spirit:name>
         <spirit:fileType>tclSource</spirit:fileType>
-        <spirit:userFileType>CHECKSUM_b1046112</spirit:userFileType>
+        <spirit:userFileType>CHECKSUM_a8c22678</spirit:userFileType>
         <spirit:userFileType>XGUI_VERSION_2</spirit:userFileType>
       </spirit:file>
     </spirit:fileSet>
@@ -1306,6 +1311,11 @@
       <spirit:name>CAPTURE_BYTES</spirit:name>
       <spirit:displayName>Capture Bytes</spirit:displayName>
       <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.CAPTURE_BYTES">4194304</spirit:value>
+    </spirit:parameter>
+    <spirit:parameter>
+      <spirit:name>FRAME_COUNT</spirit:name>
+      <spirit:displayName>Frame Count</spirit:displayName>
+      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.FRAME_COUNT">4</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>Component_Name</spirit:name>
@@ -1327,7 +1337,7 @@
         <xilinx:designToolContext>IPI</xilinx:designToolContext>
       </xilinx:designToolContexts>
       <xilinx:coreRevision>1</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2026-11-28T08:20:51Z</xilinx:coreCreationDateTime>
+      <xilinx:coreCreationDateTime>2026-11-28T15:20:25Z</xilinx:coreCreationDateTime>
     </xilinx:coreExtensions>
     <xilinx:packagingInfo>
       <xilinx:xilinxVersion>2024.2</xilinx:xilinxVersion>
