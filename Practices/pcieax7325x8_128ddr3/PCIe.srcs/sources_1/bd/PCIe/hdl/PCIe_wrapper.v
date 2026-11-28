@@ -2,7 +2,7 @@
 //Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2024.2 (win64) Build 5239630 Fri Nov 08 22:35:27 MST 2024
-//Date        : Fri Nov 27 11:18:10 2026
+//Date        : Sat Nov 28 16:26:14 2026
 //Host        : tidytong running 64-bit major release  (build 9200)
 //Command     : generate_target PCIe_wrapper.bd
 //Design      : PCIe_wrapper
@@ -55,7 +55,7 @@ module PCIe_wrapper
   output DDR3_ras_n;
   output DDR3_reset_n;
   output DDR3_we_n;
-  output fan;
+  output [0:0]fan;
   output led_ddr3;
   output msi_enable;
   input [7:0]pci_exp_rxn;
@@ -85,7 +85,7 @@ module PCIe_wrapper
   wire DDR3_ras_n;
   wire DDR3_reset_n;
   wire DDR3_we_n;
-  wire fan;
+  wire [0:0]fan;
   wire led_ddr3;
   wire msi_enable;
   wire [7:0]pci_exp_rxn;
@@ -99,8 +99,6 @@ module PCIe_wrapper
   wire sys_rst;
   wire sys_rst_n;
   wire user_lnk_up;
-
-  assign fan = 1'b0;
 
   PCIe PCIe_i
        (.DDR3_addr(DDR3_addr),
@@ -118,6 +116,7 @@ module PCIe_wrapper
         .DDR3_ras_n(DDR3_ras_n),
         .DDR3_reset_n(DDR3_reset_n),
         .DDR3_we_n(DDR3_we_n),
+        .fan(fan),
         .led_ddr3(led_ddr3),
         .msi_enable(msi_enable),
         .pci_exp_rxn(pci_exp_rxn),
